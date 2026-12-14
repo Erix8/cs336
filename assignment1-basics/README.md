@@ -1,25 +1,10 @@
 # ⚙️ CS336 Assignment 1 — Basics: A Transformer LM, Built by Hand
 
 The from-scratch rule is strict: no `torch.nn.Linear`, no `F.cross_entropy`, no `torch.optim.AdamW` — only
-`torch.nn.Parameter`, container classes, and the `torch.optim.Optimizer` base class. 🧱 The reference model is a
-22.7M-parameter decoder-only Transformer (10K vocab, 4 layers, width 512, 16 heads, SwiGLU 1344) trained on
-TinyStories 🧒; OWT uses a 32K vocabulary and 45.2M parameters. Both standard-budget main runs are complete; leaderboard training/submission remains deferred. Handout:
-[`cs336_assignment1_basics.pdf`](./cs336_assignment1_basics.pdf).
+`torch.nn.Parameter`, container classes, and the `torch.optim.Optimizer` base class. 
 
-**Status (2026-10-18)** — Current study scope complete; paused for now. Implementation, low-resource
-experiments, standard-budget TinyStories / OWT main runs, and the 32-page report are complete.
-Leaderboard training/submission has not been attempted. No further runs are planned at this stage.
-
-| Piece | Status | Evidence |
-| ----- | ------ | -------- |
-| BPE tokenizer | ✅ | 10K TinyStories and 32K OWT vocabularies; streaming encoding, decoding, special tokens |
-| Transformer LM | ✅ | Linear, Embedding, RMSNorm, SwiGLU, RoPE, attention, pre/post-norm block, LM head |
-| Loss & optimizer | ✅ | cross-entropy, SGD, AdamW, cosine warmup/decay, gradient clipping |
-| Training loop | ✅ | memory-mapped `uint16` data, checkpoint/resume, W&B logging, fixed-window evaluation |
-| Decoding | ✅ | temperature + top-p sampling; EOS/length stopping and token counts |
-| Experiments | ✅ | LR study, four ablations, batch-size study, low-resource and standard-budget main runs |
-| Report | ✅ | [Final PDF](./writeup.pdf); protocols, diagnostics, plots, and full samples |
-| Leaderboard | ⏸️ | no leaderboard-specific run or submission; no prescribed wall-clock-budget result claimed |
+📄 **[Read the final report](./writeup.pdf)** — 32 pages of derivations, experiments, and generation samples.
+Handout: [`cs336_assignment1_basics.pdf`](./cs336_assignment1_basics.pdf).
 
 ## 📊 Completed results
 
